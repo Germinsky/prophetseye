@@ -1,0 +1,470 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   The Prophet's Eye R3F — Global Styles
+   Deep matte black · monospaced prophecy fonts · glowing green accents
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --bg:        #050508;
+  --surface:   #0c0c10;
+  --border:    rgba(255, 255, 255, 0.06);
+  --text:      #e4e4e7;
+  --dim:       #71717a;
+  --brand:     #1db954;
+  --purple:    #7c3aed;
+  --font-mono: "JetBrains Mono", "Fira Code", "SF Mono", monospace;
+}
+
+/* ── Reset ──────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(29, 185, 84, 0.3);
+  color: #fff;
+}
+
+/* ── App Container ──────────────────────────────────────────────────────── */
+.app-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* ── HUD Overlay ────────────────────────────────────────────────────────── */
+.hud-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.hud-overlay > * {
+  pointer-events: auto;
+}
+
+/* ── Loader ─────────────────────────────────────────────────────────────── */
+.loader {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  pointer-events: all;
+}
+
+.loader-orb {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  border-top-color: var(--brand);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loader-text {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 2rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.brand-icon {
+  width: 22px;
+  height: 22px;
+  color: var(--brand);
+}
+
+.brand-name {
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* ── Wallet Button ──────────────────────────────────────────────────────── */
+.wallet-btn {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand);
+  background: rgba(29, 185, 84, 0.1);
+  border: 1px solid rgba(29, 185, 84, 0.3);
+  border-radius: 999px;
+  padding: 0.5rem 1.2rem;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+
+.wallet-btn:hover {
+  background: var(--brand);
+  color: #000;
+}
+
+.wallet-connected {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+}
+
+.wallet-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dim);
+}
+
+.wallet-dot.on-base {
+  background: var(--brand);
+  box-shadow: 0 0 8px var(--brand);
+}
+
+.wallet-addr {
+  font-family: var(--font-mono);
+}
+
+.prophet-badge {
+  font-size: 0.6rem;
+  color: var(--purple);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.wallet-disconnect {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  color: var(--dim);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  line-height: 1;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.wallet-disconnect:hover {
+  color: var(--brand);
+  border-color: var(--brand);
+}
+
+/* ── Info Panel ─────────────────────────────────────────────────────────── */
+.info-panel {
+  position: absolute;
+  top: 50%;
+  right: 2.5rem;
+  transform: translateY(-50%) translateX(20px);
+  z-index: 15;
+  max-width: 280px;
+  padding: 1.5rem;
+  background: rgba(12, 12, 16, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.info-panel.visible {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+  pointer-events: auto;
+}
+
+.info-panel.pinned {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+  pointer-events: auto;
+}
+
+.info-close-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 24px;
+  height: 24px;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--dim);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s, border-color 0.2s;
+  z-index: 2;
+}
+
+.info-close-btn:hover {
+  color: var(--brand);
+  border-color: var(--brand);
+}
+
+.info-label {
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--brand);
+  margin-bottom: 0.75rem;
+}
+
+.info-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+
+.info-excerpt {
+  font-size: 0.7rem;
+  line-height: 1.5;
+  color: var(--dim);
+  margin-bottom: 1rem;
+}
+
+.info-cta {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand);
+  text-decoration: none;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid rgba(29, 185, 84, 0.3);
+  border-radius: 6px;
+  transition: background 0.3s, color 0.3s;
+}
+
+.info-cta:hover {
+  background: var(--brand);
+  color: #000;
+}
+
+/* ── Mint Section ───────────────────────────────────────────────────────── */
+.mint-section {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.mint-btn {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #000;
+  background: var(--purple);
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  width: 100%;
+  transition: opacity 0.2s;
+}
+
+.mint-btn:hover {
+  opacity: 0.85;
+}
+
+.mint-btn:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.mint-status {
+  font-size: 0.6rem;
+  color: var(--dim);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.mint-success {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+/* ── Search Bar ─────────────────────────────────────────────────────────── */
+.search-bar {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1rem;
+  background: rgba(12, 12, 16, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  min-width: 280px;
+  max-width: 380px;
+  width: 90%;
+  transition: border-color 0.3s;
+}
+
+.search-bar:focus-within {
+  border-color: rgba(29, 185, 84, 0.4);
+}
+
+.search-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--dim);
+  flex-shrink: 0;
+}
+
+.search-bar input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  caret-color: var(--brand);
+}
+
+.search-bar input::placeholder {
+  color: var(--dim);
+  opacity: 0.6;
+}
+
+/* ── Controls Hint ──────────────────────────────────────────────────────── */
+.controls-hint {
+  position: absolute;
+  bottom: 5.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+  opacity: 0.3;
+  pointer-events: none;
+  animation: fadeHint 6s ease forwards;
+}
+
+@keyframes fadeHint {
+  0%, 80%  { opacity: 0.3; }
+  100%     { opacity: 0; }
+}
+
+/* ── Prophet Mode Indicator ─────────────────────────────────────────────── */
+.prophet-mode-indicator {
+  position: absolute;
+  top: 4.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--purple);
+  text-shadow: 0 0 12px var(--purple);
+  pointer-events: none;
+}
+
+/* ── Glitch Text ────────────────────────────────────────────────────────── */
+.glitch-cursor {
+  animation: blink-cursor 0.6s step-end infinite;
+  color: var(--brand);
+}
+
+@keyframes blink-cursor {
+  50% { opacity: 0; }
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .info-panel {
+    top: auto;
+    bottom: 7.5rem;
+    right: 1rem;
+    left: 1rem;
+    max-width: none;
+    transform: translateX(0) translateY(10px);
+  }
+
+  .info-panel.visible,
+  .info-panel.pinned {
+    transform: translateX(0) translateY(0);
+  }
+
+  .header {
+    padding: 1rem 1.25rem;
+  }
+
+  .search-bar {
+    bottom: 1.5rem;
+    min-width: 0;
+  }
+
+  .controls-hint {
+    font-size: 0.45rem;
+    gap: 0.4rem;
+  }
+}
